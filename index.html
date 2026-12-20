@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="T.U.R.T.L.E. is a community for exploring, creating and doing — changing one ripple into a tide." />
+  <meta name="theme-color" content="#FAF7F0" />
+  <title>T.U.R.T.L.E. | Changing One Ripple Into A Tide</title>
+
+  <!-- T.U.R.T.L.E. logo for the browser tab and Apple touch icon -->
+  <link
+    rel="icon"
+    href="https://lh3.googleusercontent.com/pw/AP1GczNc3MI_goH55dnD-h6Yt9wu6woBJbOidMXpHvwHce-zV8sG1Otk-q9wxH1RPtuw80NQ2YHBNGCU0KL1QMRy798L9hnky1KvmOaVt4HGl4tWb1diAog=w1920-h1080"
+  />
+  <link
+    rel="shortcut icon"
+    href="https://lh3.googleusercontent.com/pw/AP1GczNc3MI_goH55dnD-h6Yt9wu6woBJbOidMXpHvwHce-zV8sG1Otk-q9wxH1RPtuw80NQ2YHBNGCU0KL1QMRy798L9hnky1KvmOaVt4HGl4tWb1diAog=w1920-h1080"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="https://lh3.googleusercontent.com/pw/AP1GczNc3MI_goH55dnD-h6Yt9wu6woBJbOidMXpHvwHce-zV8sG1Otk-q9wxH1RPtuw80NQ2YHBNGCU0KL1QMRy798L9hnky1KvmOaVt4HGl4tWb1diAog=w1920-h1080"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            turtle: {
+              50: '#f2f8f2',
+              100: '#e1efe1',
+              200: '#c5dec5',
+              300: '#9ec49e',
+              400: '#71a372',
+              500: '#4e8650',
+              600: '#3a6b3c',
+              700: '#2b522d',
+              800: '#214123',
+              900: '#1a351c',
+              950: '#122817',
+              dark: '#163318',
+              bright: '#179133'
+            },
+            parchment: '#FAF7F0',
+            cream: '#F4EFE6',
+            sage: '#8DA883',
+            gingham: '#A4BCA0'
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            hand: ['Caveat', 'cursive']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .bg-gingham {
+      background-color: #f7f9f6;
+      background-image:
+        linear-gradient(45deg, rgba(141, 168, 131, 0.22) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(141, 168, 131, 0.22) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(141, 168, 131, 0.22) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(141, 168, 131, 0.22) 75%);
+      background-size: 32px 32px;
+      background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+    }
+
+    .bg-gingham-soft {
+      background-color: #fbfcfb;
+      background-image:
+        linear-gradient(90deg, rgba(163, 188, 155, 0.15) 50%, transparent 50%),
+        linear-gradient(rgba(163, 188, 155, 0.15) 50%, transparent 50%);
+      background-size: 28px 28px;
+    }
+
+    .washi-tape {
+      background: rgba(235, 230, 215, 0.82);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+      backdrop-filter: blur(2px);
+      clip-path: polygon(0% 5%, 5% 0%, 95% 0%, 100% 5%, 98% 95%, 95% 100%, 5% 100%, 0% 95%);
+    }
+
+    .camera-bezel {
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.25), 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-parchment text-stone-800 font-sans antialiased selection:bg-turtle-200 selection:text-turtle-900">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-50 bg-parchment/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <!-- Brand and main logo -->
+      <a href="#top" class="flex items-center gap-3 group" aria-label="T.U.R.T.L.E. Community home">
+        <div class="w-12 h-12 relative flex-shrink-0 overflow-hidden rounded-full border border-turtle-200 bg-white transition-transform group-hover:scale-105">
+          <img
+            src="https://lh3.googleusercontent.com/pw/AP1GczNc3MI_goH55dnD-h6Yt9wu6woBJbOidMXpHvwHce-zV8sG1Otk-q9wxH1RPtuw80NQ2YHBNGCU0KL1QMRy798L9hnky1KvmOaVt4HGl4tWb1diAog=w1920-h1080"
+            alt="T.U.R.T.L.E. logo"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <div>
+          <span class="font-serif text-2xl font-bold text-turtle-900 tracking-wider">T.U.R.T.L.E.</span>
+          <span class="block text-[10px] uppercase font-semibold text-turtle-600 tracking-widest -mt-1">Community</span>
+        </div>
+      </a>
+
+      <!-- Desktop navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-700" aria-label="Main navigation">
+        <a href="#about" class="hover:text-turtle-600 transition-colors">About Us</a>
+        <a href="#team" class="hover:text-turtle-600 transition-colors">Core Turtles</a>
+        <a href="#events" class="hover:text-turtle-600 transition-colors">Events</a>
+        <a href="#notify" class="hover:text-turtle-600 transition-colors">Publications</a>
+        <a href="#join" class="bg-turtle-700 hover:bg-turtle-800 text-white px-5 py-2.5 rounded-full font-semibold shadow-sm hover:shadow-md transition-all">
+          Become a Member →
+        </a>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button
+        id="menuBtn"
+        type="button"
+        class="md:hidden text-stone-700 p-2 rounded-lg hover:bg-stone-100"
+        aria-label="Toggle navigation menu"
+        aria-controls="mobileMenu"
+        aria-expanded="false"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-parchment border-b border-stone-200 px-6 py-4 space-y-3">
+      <a href="#about" class="block py-2 text-stone-700 font-medium hover:text-turtle-600">About Us</a>
+      <a href="#team" class="block py-2 text-stone-700 font-medium hover:text-turtle-600">Core Turtles</a>
+      <a href="#events" class="block py-2 text-stone-700 font-medium hover:text-turtle-600">Events</a>
+      <a href="#notify" class="block py-2 text-stone-700 font-medium hover:text-turtle-600">Get Notified</a>
+      <a href="https://forms.gle/oEESAbgV5xP1rbwCA" target="_blank" rel="noopener noreferrer"
+         class="block w-full text-center bg-turtle-700 text-white py-2.5 rounded-full font-semibold">
+        Join T.U.R.T.L.E.
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-32 bg-gingham-soft border-b border-stone-200/60">
+
+      <!-- Decorative ripples -->
+      <div class="absolute inset-0 pointer-events-none opacity-40" aria-hidden="true">
+        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10%" cy="20%" r="80" fill="none" stroke="#A4BCA0" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="10%" cy="20%" r="140" fill="none" stroke="#A4BCA0" stroke-width="1"/>
+          <circle cx="90%" cy="75%" r="110" fill="none" stroke="#A4BCA0" stroke-width="1.5" stroke-dasharray="6 6"/>
+          <circle cx="90%" cy="75%" r="190" fill="none" stroke="#A4BCA0" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Hero text -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 bg-turtle-100/90 text-turtle-800 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full border border-turtle-200">
+              <span class="w-2 h-2 rounded-full bg-turtle-500 animate-pulse"></span>
+              <span>A Community for Exploring, Creating &amp; Doing</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-turtle-900 leading-[1.15]">
+              Changing <span class="text-turtle-600 italic">one ripple</span> into a tide.
+            </h1>
+
+            <p class="text-lg sm:text-xl text-stone-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              The T.U.R.T.L.E. isn’t about grand, overnight revolutions. We believe even the smallest of steps matter. We're here to help you get out of your shell, explore your wild ideas, and create an impact that genuinely counts.
+            </p>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a href="https://forms.gle/oEESAbgV5xP1rbwCA" target="_blank" rel="noopener noreferrer"
+                 class="w-full sm:w-auto bg-turtle-700 hover:bg-turtle-800 text-white px-8 py-3.5 rounded-full font-semibold text-center shadow-lg shadow-turtle-800/20 hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                Join Our Community 🐢
+              </a>
+              <a href="#events"
+                 class="w-full sm:w-auto bg-white/80 hover:bg-white text-stone-800 border border-stone-300 px-8 py-3.5 rounded-full font-semibold text-center transition-all hover:border-turtle-400">
+                See Past Events
+              </a>
+            </div>
+
+            <!-- Values ribbon -->
+            <div class="pt-6 border-t border-stone-200/80 grid grid-cols-3 gap-4 text-center lg:text-left">
+              <div>
+                <p class="font-serif text-2xl font-bold text-turtle-800">5+</p>
+                <p class="text-xs text-stone-500 font-medium">Core Stewards</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl font-bold text-turtle-800">100%</p>
+                <p class="text-xs text-stone-500 font-medium">Safe For Curiosity</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl font-bold text-turtle-800">Small</p>
+                <p class="text-xs text-stone-500 font-medium">Steps, Big Ripples</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scrapbook card -->
+          <div class="lg:col-span-5 relative flex justify-center">
+            <div class="relative w-80 sm:w-96 p-4 bg-white rounded-2xl shadow-xl border-4 border-white rotate-2 hover:rotate-0 transition-transform duration-500">
+              <div class="washi-tape absolute -top-4 left-1/3 w-32 h-8 z-20 opacity-90"></div>
+
+              <div class="bg-gingham p-6 rounded-xl border border-stone-200 text-center relative overflow-hidden">
+
+                <!-- Main logo in the Unshell Your Creativity icon -->
+                <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full p-2 shadow-inner border border-turtle-200">
+                  <img
+                    src="https://lh3.googleusercontent.com/pw/AP1GczNc3MI_goH55dnD-h6Yt9wu6woBJbOidMXpHvwHce-zV8sG1Otk-q9wxH1RPtuw80NQ2YHBNGCU0KL1QMRy798L9hnky1KvmOaVt4HGl4tWb1diAog=w1920-h1080"
+                    alt="T.U.R.T.L.E. logo"
+                    class="w-full h-full object-contain rounded-full"
+                  />
+                </div>
+
+                <span class="font-hand text-3xl text-turtle-800 block -rotate-3 font-bold">
+                  Unshell your creativity!
+                </span>
+                <p class="font-serif text-stone-700 text-sm mt-2 italic">
+                  “Even the slowest turtle makes headway, as long as it takes the next step.”
+                </p>
+                <div class="mt-4 pt-4 border-t border-turtle-200/80 flex items-center justify-between text-xs text-stone-600 font-medium">
+                  <span>✦ Exploring</span>
+                  <span>✦ Creating</span>
+                  <span>✦ Evolving</span>
+                </div>
+              </div>
+
+              <div class="absolute -bottom-5 -right-4 bg-turtle-800 text-white px-4 py-2 rounded-xl shadow-lg font-hand text-xl -rotate-6 flex items-center gap-1.5 border-2 border-white">
+                <span>🐢</span>
+                <span>Ripple into Tide</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT US ================= -->
+    <section id="about" class="py-20 lg:py-28 bg-parchment">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="font-hand text-2xl text-turtle-600 font-bold block mb-1">Who we are</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-turtle-900">
+            The Story Behind T.U.R.T.L.E.
+          </h2>
+          <div class="w-16 h-1 bg-turtle-400 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <!-- Story and pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-24">
+
+          <div class="space-y-6">
+            <article class="bg-white p-7 rounded-2xl shadow-sm border border-stone-200/90 hover:shadow-md transition-shadow">
+              <div class="text-3xl mb-3" aria-hidden="true">🌊</div>
+              <h3 class="font-serif text-xl font-bold text-turtle-900 mb-2">No Grand Illusions, Just Real Sparks</h3>
+              <p class="text-stone-600 leading-relaxed text-sm sm:text-base">
+                The T.U.R.T.L.E. is about making an impact, not necessarily some “change the world” cliché. We believe even the smallest of things count. A single conversation, a quick doodle, or trying a new skill is already a victory.
+              </p>
+            </article>
+
+            <article class="bg-white p-7 rounded-2xl shadow-sm border border-stone-200/90 hover:shadow-md transition-shadow">
+              <div class="text-3xl mb-3" aria-hidden="true">🐚</div>
+              <h3 class="font-serif text-xl font-bold text-turtle-900 mb-2">Stepping Outside Your Shell</h3>
+              <p class="text-stone-600 leading-relaxed text-sm sm:text-base">
+                Through our collective, we want to help people explore themselves, their ideas, get out of their comfort zone and try things they normally wouldn't. Exploring, creating, learning and actually doing things while taking small steps towards evolving ourselves.
+              </p>
+            </article>
+
+            <div class="bg-turtle-100/60 p-7 rounded-2xl border border-turtle-200">
+              <p class="font-serif italic text-turtle-900 text-lg sm:text-xl text-center">
+                “Together we can change <span class="underline decoration-turtle-500 font-bold">one ripple into a tide</span> and create an impact that matters.”
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-gingham p-8 sm:p-10 rounded-3xl border-2 border-stone-200 shadow-inner relative">
+            <div class="washi-tape absolute -top-3 right-12 w-28 h-7 z-10"></div>
+            <h3 class="font-hand text-3xl font-bold text-turtle-900 mb-4">Our Core Pillars:</h3>
+
+            <ul class="space-y-4 font-medium text-stone-700">
+              <li class="flex items-start gap-3 bg-white/90 p-4 rounded-xl shadow-sm border border-turtle-100">
+                <span class="w-7 h-7 rounded-full bg-turtle-200 text-turtle-800 flex items-center justify-center text-sm font-bold flex-shrink-0">T</span>
+                <div><strong class="text-turtle-900 font-serif">Try New Things:</strong> Break out of habitual routines and test ideas with zero pressure.</div>
+              </li>
+              <li class="flex items-start gap-3 bg-white/90 p-4 rounded-xl shadow-sm border border-turtle-100">
+                <span class="w-7 h-7 rounded-full bg-turtle-200 text-turtle-800 flex items-center justify-center text-sm font-bold flex-shrink-0">U</span>
+                <div><strong class="text-turtle-900 font-serif">Unshell Yourself:</strong> Leave judgment at the door and share what you love.</div>
+              </li>
+              <li class="flex items-start gap-3 bg-white/90 p-4 rounded-xl shadow-sm border border-turtle-100">
+                <span class="w-7 h-7 rounded-full bg-turtle-200 text-turtle-800 flex items-center justify-center text-sm font-bold flex-shrink-0">R</span>
+                <div><strong class="text-turtle-900 font-serif">Ripples Count:</strong> Value steady progression over perfection.</div>
+              </li>
+              <li class="flex items-start gap-3 bg-white/90 p-4 rounded-xl shadow-sm border border-turtle-100">
+                <span class="w-7 h-7 rounded-full bg-turtle-200 text-turtle-800 flex items-center justify-center text-sm font-bold flex-shrink-0">T</span>
+                <div><strong class="text-turtle-900 font-serif">Together We Evolve:</strong> Build deep bonds with people who celebrate your curiosity.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ================= CORE TURTLES GALLERY ================= -->
+        <section id="team" class="pt-8">
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="font-hand text-2xl text-turtle-600 font-bold block mb-1">Meet the Pond</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-turtle-900">
+              Introducing T.U.R.T.L.E. Core Members
+            </h2>
+            <p class="text-stone-600 text-sm sm:text-base mt-2">
+              Meet our core members through their scrapbook-style posters.
+            </p>
+            <a
+              href="https://photos.app.goo.gl/ZSTyd3ZjWg7mhhb9A"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex mt-4 items-center gap-2 bg-turtle-700 hover:bg-turtle-800 text-white px-5 py-2.5 rounded-full text-sm font-semibold"
+            >
+              Open Core Turtles Album ↗
+            </a>
+          </div>
+
+          <div class="max-w-4xl mx-auto overflow-hidden rounded-3xl shadow-xl bg-gingham p-4 sm:p-6 border-2 border-stone-200">
+            <div
+              class="pa-gallery-player-widget"
+              style="width:100%; height:480px; display:none;"
+              data-link="https://photos.app.goo.gl/ZSTyd3ZjWg7mhhb9A"
+              data-title="CORE TURTLES!!"
+              data-description="Tap to view!"
+            >
+              <object data="https://lh3.googleusercontent.com/pw/AP1GczOzyQL9KA1apiMxcP-ZBXG0HgRimhRuffepxyoJW2uGoLEyXZvuvByyQixh7MFOy1a7ewj0U4P2IwS_ikc9_pGOL10pBqv3NsmgF_O7cEoDGqClU_I=w1920-h1080"></object>
+              <object data="https://lh3.googleusercontent.com/pw/AP1GczNYl4CdZQ4TI0oLs6PMARWqc_B4xjcuzBVoEkTiNdYSPl6WDhJc7ETm3TNHNtHEWCJLi5ww7xclp3M_zI8-Db9UmPDySKI3uVEmk965xdtcQ_-fbbs=w1920-h1080"></object>
+              <object data="https://lh3.googleusercontent.com/pw/AP1GczPeQmn3GIsU2eDZdQHN_af6EJP8sus0mXIIyj5lWmv4hEOKfiA3iAqU1Z2Zua90SOJNxzCxi8CvhuHYdikaw9FHX82oA4RB0t_-5N53FBb6Gu7GLzU=w1920-h1080"></object>
+              <object data="https://lh3.googleusercontent.com/pw/AP1GczNbYvKhLRdBMD_goiBZCG5q3cOGCLL_vHpAQl2ya54aRfuOSyGxsc8ybBT-jNFpW2x1eVMtBv6Xmp8RTsjs-iikLCa6soVmjPTmnHxLEciclqkHZVs=w1920-h1080"></object>
+              <object data="https://lh3.googleusercontent.com/pw/AP1GczPzbR90oR14iQKQ-OHV-2drDirvIOJcRmlVsT5-Ioi--AbMDEhkAyObkNATqX0Op5LtTdVQzbra58_9TAXy3GYt4OwJwqjU67Q4Gck3EPlWNf7ZTXI=w1920-h1080"></object>
+              <object data="https://lh3.googleusercontent.com/pw/AP1GczMwEsyUTq_svFa5HyDXaqGVNDdMsvBilq7_FT0p7uIVGQncHfTFJlbdR1yBNrhx_sYf4UjI1ezSUsrI0ALiWGipJep-eNS6tDxfqbQLnht1vtjsT1w=w1920-h1080"></object>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================= EVENTS ================= -->
+    <section id="events" class="py-20 lg:py-28 bg-gingham-soft border-y border-stone-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="font-hand text-2xl text-turtle-600 font-bold block mb-1">Our Gatherings</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-turtle-900">
+            Community Events
+          </h2>
+          <p class="text-stone-600 mt-3 text-base">
+            Small steps, collaborative spaces, and safe corners to make art, discuss, and experiment.
+          </p>
+        </div>
+
+        <article class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-lg max-w-5xl mx-auto">
+          <div class="p-6 sm:p-10 border-b border-stone-100 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-turtle-50/50">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-turtle-200 text-turtle-900 mb-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-turtle-600"></span>
+                Event Completed with Joy
+              </span>
+              <h3 class="font-serif text-3xl sm:text-4xl font-bold text-turtle-900">
+                Unshell Your Creativity
+              </h3>
+              <p class="text-stone-600 mt-1 text-sm sm:text-base">
+                Our inaugural hands-on session centered around letting go of artistic perfectionism.
+              </p>
+            </div>
+
+            <a
+              href="https://photos.app.goo.gl/MVWRXWeC9sX6hMMp9"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex flex-shrink-0 items-center gap-2 bg-turtle-700 hover:bg-turtle-800 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow transition-all"
+            >
+              View Image Gallery Album ↗
+            </a>
+          </div>
+
+          <div class="p-6 sm:p-10 space-y-8">
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+              During <strong>Unshell Your Creativity</strong>, we gathered curious minds to step outside their daily bubbles. We swapped pens, brushes, cameras, and spontaneous ideas without asking for resumes or masterworks. Check out some snapshots below!
+            </p>
+
+            <!-- Unshell Your Creativity Google Photos gallery -->
+            <div class="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+              <div
+                class="pa-gallery-player-widget"
+                style="width:100%; height:480px; display:none;"
+                data-link="https://photos.app.goo.gl/MVWRXWeC9sX6hMMp9"
+                data-title="T.U.R.T.L.E · UNSHELL YOUR CREATIVITY!! 📸"
+                data-description="Shared album · Tap to view!"
+              >
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczMY-rSZfKmrtfL7z7im9Mo9uY1OrUft0Hkjwl_Gyfg49WkabsPBqZpVSzjHzAebpHnBlJ9z8UjC31iUTMlgJxhg6bL_MbBXIihqHXlIQsWJcIABWfE=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczPxhqhe8AajcRaDdi-2NbFYkkNQlgvB8IN2Dr8fcCxdDMkFwYuaBAlkI8g2QSCkQA1aOPU442pu9-yeYX08GftSwi4dmghxd4Db9Bde0n8aHzhX7wA=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczPYTzwmuU3iZl_QDqWMj7JlLP0SLk5Xi2yM_hO2dM4QkSP8N7evwukinib68TaDTnx0GgVHyy7aL3PRGfTQvQysWk8Au5ZomEKv2MdifUNbh-QBnWw=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczOqJlrbE20ql7-KSMk-0D6sh9Xh5CAWleD0DanXNYdnEfuxcjDeDjB5jwe8dhUOqoL338USXT00SGTQHM2dQI5NWpEMF-CyPDdKbBTUoGoaYZAucBQ=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczPm7lrbfyQdh-Xpkoq5T_Mx_fVuo4pUmArU6bZT0looGT053zieBqi484hxuJQB-fctkjHP1Y9_1SnJqcItBbmYMsMVgniLJQaqKP_2xbJKNmPSbDU=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczPE5_v8ROU3WSvJ1JBMhLbmOTcUPuaTDHzI0k0HTg2LWd3JyMGnvPL3MG6VGHUqupGtNvempTq9z0CxbmAMqe2IVN3ZlLQ50Om-aUgI_8NOhH8VXfc=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczNmAfqRREYn9U8eIKgLJKWE0DKQK_Er1FO_KU4XvRQAZR012vr_0ILU-2QS52m21OrMYyxHspkTzAo1yJx0yCRzse7ef0AYBoB2BYHogWJGl2nxzNk=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczMj2nYHJBs_A9wm9olQtRnOeTZBe4MXR57i64LKGmsykFOH2nwidxrfQtqBgJpuPbOaWNaVjcHOU-Rc4qXYr_HO3HzhgvAU22vy16LFZMoUn5r3V8k=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczNt66NqeFBotOWFEo9jf4UHXUxGey2UtJgGSXsXyCNqNbjaYUX2drI1Pck5rVnNBslil4xVLaGsQ11IDLmoBTSvrsYmFMOFWOR1EyTZfKz5OJgknqA=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczOGF0gnq8Kk9qahzgvlGmoyPpbpXxEDqDwA7U-EA53jPQZlu7NxrdaLZPxOuXsxeA4sco7dQuk6M3BqG1DK972DQ812pPlKdhxFUc3LNgHl5TlvG0o=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczN981wEkIkkPQIUy_XnlPViTrOtQGQFqKYmxgG9y0-i3kg1LvnyeR9rTrsnQdpAm0Tf73xFn7YDkWbF2nOZH6_DvoS1koyZBa60sh7-WfyIrEjqqmA=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczO1PLo4BGzJpaJ7F2Mge4jfGj5ws1V9FKKlKn0LTJcFKTaZDra0logfRTGGp12nquefXNO_4aVG7bEhAvCMPNsajBV8X5WmhQcMp_G2G-5zK1qSRb0=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczNQxO7g37KFewL4SGuiE3zpkxdwVpqFYr-tCC9ToQcyIUKjmubYkLSY-X5c4KMQqXuMuQNBT8WX7JJV4ZrMeoYYCXo1eLIZckNYO9BbCrx3_uIR0Fc=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczP28RTP6pLHtXmgKQpgQokPOgqGOj1yMyxnolGQicryHIf9CDljqgJXpjKjG939Ajg6OEqA0MH9QVgcsNz3Iv68Zmhtg_4o6TrCUDyEZxM9NHGWKts=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczMPeJEhosBOU8_63l07gf_YJjx4bx_vjev7ImNhcwd7BB1dRRR1O47Wutv9JOqekp0UA9atWz-9wDEX1XXsK9lGMc_x3OoicgPI1cNAR7eIzHYbjzo=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczO4OsgqyuGG7wHSTQdyu5jOuQbtYMkCxtR-eSBsoV7KQQmyZU5RNCtRCvcF5JcZF3MRmRhFbj3lz7CZTPLCFin35ZiwxjdVJYPC1qn_GdTmgtXPN8A=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczMs9WwVPx7nIdcRdJMKpFNHdIstxpWezriOnfaTG5rSmud65qMoeaQO2xg5sniWz-z4D0Zv7gcoZiP6hloqooIyr0ja9Z0p0fmakmPXkw8Ro-wO_dE=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczNS1D2U_rZjKyxvON6Fr5X7emy99t1miOC7EOx76qRj1rKlh9cs5sTw0MPRiAIDusP0ovvR8TUhSfJx8T44ROsMmZ8ieXVds5vnES4dCZ3E5aEnAng=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczPrNndOjYrmFmfJQbtI89qSM-c3WY0GBAnfjaLOGm2ZuSaZDUm-0ug4x0E6iLsY7BZZ_ZuwUSvu4bs50QC2p-vJPP9lbUC-joYXINDTuSNMrwSeNfc=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczMP9ov-1gJ8o9Ybl0kOtWTnESRC5MME20ULb-fbABsSj59PSdVQ0lsQ0lqHjrcR_pFsz0LEEF8liviu6Ssn6jSBryrmd7-S_SNji2lhUg_T6GqmDPA=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczONXBoMkc0FbawufaQqu-KKvR9IOiIECwa_R_rC4jrbcL7H6Z5pYrbyul9Xh9L3qjdyXibvAiS5420MC6k-vXWx1fCurJ4PyYazYCzpdLZ1DRgVaqc=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczPX4Py0qerg6FptIWsxr7R8Rc33qt0rNnwFC-moTHdIHBQy4nhb7FMpyzkg-VYg7FGT57pLvHhn-aqnVQK_8vsvNERaQuWqcq9-acQkVeeHVkUBxsw=w1920-h1080"></object>
+                <object data="https://lh3.googleusercontent.com/pw/AP1GczN2ImeX6j5LmUk81dulIV9THN5ME3BuaAuQ6ow2tvOi6guA4-GMs8_WbNCx6NyHX_hVL7eqle1Nt4s7vJu8y7UzOPHVs_XI14HoF6paHStNxpWQ8zA=w1920-h1080"></object>
+              </div>
+            </div>
+
+            <p class="text-xs text-stone-500 text-center">
+              If the gallery does not load, open the
+              <a href="https://photos.app.goo.gl/MVWRXWeC9sX6hMMp9" target="_blank" rel="noopener noreferrer" class="text-turtle-700 underline font-semibold">
+                Google Photos album directly
+              </a>.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= BECOME A MEMBER ================= -->
+    <section id="join" class="py-20 lg:py-28 bg-parchment relative overflow-hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="bg-gingham rounded-3xl p-8 sm:p-14 border-2 border-stone-200 shadow-xl relative">
+          <div class="washi-tape absolute -top-4 left-10 w-36 h-8"></div>
+          <div class="washi-tape absolute -bottom-4 right-10 w-36 h-8"></div>
+
+          <div class="text-center max-w-2xl mx-auto space-y-4">
+            <div class="w-16 h-16 bg-white rounded-full mx-auto flex items-center justify-center shadow-md text-3xl" aria-hidden="true">
+              🐢
+            </div>
+
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-turtle-900">
+              Become an Active Member
+            </h2>
+
+            <p class="text-stone-700 text-base sm:text-lg leading-relaxed">
+              Ready to explore yourself, test ideas, and help build T.U.R.T.L.E. events from scratch? We want thinkers, daydreamers, organizers, and shy souls looking for a warm community.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left pt-4 max-w-lg mx-auto text-sm text-stone-700">
+              <div class="flex items-center gap-2 bg-white/80 p-3 rounded-xl border border-turtle-200">
+                <span class="text-turtle-600 font-bold">✔</span>
+                <span>No prior experience required</span>
+              </div>
+              <div class="flex items-center gap-2 bg-white/80 p-3 rounded-xl border border-turtle-200">
+                <span class="text-turtle-600 font-bold">✔</span>
+                <span>Collaborate on creative projects</span>
+              </div>
+              <div class="flex items-center gap-2 bg-white/80 p-3 rounded-xl border border-turtle-200">
+                <span class="text-turtle-600 font-bold">✔</span>
+                <span>Safe, friendly &amp; welcoming environment</span>
+              </div>
+              <div class="flex items-center gap-2 bg-white/80 p-3 rounded-xl border border-turtle-200">
+                <span class="text-turtle-600 font-bold">✔</span>
+                <span>Take small steps, turn ripples into tides</span>
+              </div>
+            </div>
+
+            <div class="pt-6">
+              <a
+                href="https://forms.gle/oEESAbgV5xP1rbwCA"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-3 bg-turtle-800 hover:bg-turtle-900 text-white text-base sm:text-lg font-semibold px-6 sm:px-9 py-4 rounded-full shadow-lg shadow-turtle-900/20 transition-all"
+              >
+                <span>Fill Out Member Registration Form</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GET NOTIFIED / FORMSPREE ================= -->
+    <section id="notify" class="py-20 bg-turtle-900 text-white relative">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+
+        <span class="font-hand text-3xl text-turtle-300 font-bold block">Stay in the Ripple Loop</span>
+
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold">
+          Get Notified for Early Drops &amp; Publications
+        </h2>
+
+        <p class="text-turtle-100 max-w-xl mx-auto text-sm sm:text-base opacity-90">
+          Subscribe to receive first-look notices on upcoming community sessions, interactive workshops, and future publications &amp; zines created by T.U.R.T.L.E.
+        </p>
+
+        <form
+          id="subscribeForm"
+          action="https://formspree.io/f/xbgyzlzj"
+          method="POST"
+          class="max-w-md mx-auto space-y-3 pt-4"
+        >
+          <input type="hidden" name="_subject" value="T.U.R.T.L.E. newsletter signup" />
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              type="email"
+              id="subEmail"
+              name="email"
+              placeholder="Enter your email address..."
+              autocomplete="email"
+              required
+              class="flex-1 px-5 py-3.5 rounded-full text-stone-800 placeholder-stone-400 text-sm focus:outline-none focus:ring-2 focus:ring-turtle-400"
+            />
+            <button
+              type="submit"
+              class="bg-turtle-400 hover:bg-turtle-300 text-turtle-950 font-bold px-7 py-3.5 rounded-full text-sm transition-all shadow-md disabled:opacity-60"
+            >
+              Notify Me ✨
+            </button>
+          </div>
+
+          <div class="flex items-center justify-center gap-4 text-xs text-turtle-100 pt-2">
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" name="interests[]" value="Event Alerts" checked class="rounded text-turtle-600" />
+              <span>Event Alerts</span>
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" name="interests[]" value="Zines & Publications" checked class="rounded text-turtle-600" />
+              <span>Zines &amp; Publications</span>
+            </label>
+          </div>
+        </form>
+
+        <div
+          id="subSuccess"
+          class="hidden max-w-md mx-auto p-4 bg-turtle-800/80 border border-turtle-500 rounded-2xl text-turtle-100 text-sm"
+          role="status"
+          aria-live="polite"
+        >
+          🎉 <strong>You're on the early list!</strong> Thank you for being part of the tide.
+        </div>
+
+        <div
+          id="subError"
+          class="hidden max-w-md mx-auto p-4 bg-red-900/40 border border-red-300/50 rounded-2xl text-white text-sm"
+          role="alert"
+        >
+          Sorry, your signup could not be sent. Please try again.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-turtle-950 text-stone-400 py-12 border-t border-turtle-900 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 text-turtle-400">
+          <svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+            <ellipse cx="100" cy="100" rx="30" ry="24" transform="rotate(-15 100 100)"/>
+            <circle cx="65" cy="85" r="8"/>
+            <path d="M125 75 C135 68 142 72 138 82 Z"/>
+            <path d="M75 115 C68 125 78 128 85 118 Z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif font-bold text-white tracking-wider text-base">T.U.R.T.L.E.</span>
+          <p class="text-xs text-stone-400">Changing one ripple into a tide.</p>
+        </div>
+      </div>
+
+      <nav class="flex gap-6 text-xs text-stone-300" aria-label="Footer navigation">
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#team" class="hover:text-white transition-colors">Core Team</a>
+        <a href="#events" class="hover:text-white transition-colors">Events</a>
+        <a href="https://forms.gle/oEESAbgV5xP1rbwCA" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Join Us</a>
+      </nav>
+
+      <div class="text-xs text-stone-500">
+        &copy; <span id="year"></span> T.U.R.T.L.E. Community. Made with curiosity.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile navigation
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpening = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(isOpening));
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Formspree newsletter signup
+    const subscribeForm = document.getElementById('subscribeForm');
+
+    subscribeForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const submitButton = subscribeForm.querySelector('button[type="submit"]');
+      const successMessage = document.getElementById('subSuccess');
+      const errorMessage = document.getElementById('subError');
+      const originalButtonText = submitButton.textContent;
+
+      errorMessage.classList.add('hidden');
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+
+      try {
+        const response = await fetch(subscribeForm.action, {
+          method: 'POST',
+          body: new FormData(subscribeForm),
+          headers: {
+            Accept: 'application/json'
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error('Form submission failed.');
+        }
+
+        subscribeForm.classList.add('hidden');
+        successMessage.classList.remove('hidden');
+      } catch (error) {
+        errorMessage.classList.remove('hidden');
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+      }
+    });
+  </script>
+
+  <!-- One script initializes both Google Photos galleries -->
+  <script src="https://cdn.jsdelivr.net/npm/publicalbum@latest/embed-ui.min.js" async></script>
+</body>
+</html>
